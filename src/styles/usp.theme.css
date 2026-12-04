@@ -1,72 +1,41 @@
-.usp-slider-bar.dark, .usp-static-bar.dark {
-    --usp-bg: #1f2937;      /* slate-800 */
-    --usp-color: #e5e7eb;   /* soft white */
-
-    --arrow-bg: #374151;    /* subtle contrast */
-    --arrow-color: #f9fafb;
-}
-
-.usp-slider-bar.light, .usp-static-bar.light {
+/* Theme variables; same palette as the USP widget themes. */
+.usp-panel.light {
     --usp-bg: #f8fafc;
     --usp-color: #1e3a8a;
-
-    --arrow-bg: #e5e7eb;   /* light gray */
-    --arrow-color: #374151;
+    --usp-arrow-bg: #e5e7eb;   /* light gray */
+    --usp-arrow-color: #374151;
 }
 
-.usp-slider-bar.promo, .usp-static-bar.promo {
-    --usp-bg: linear-gradient(60deg, #f97316, #f5a623); /* orange gradient */
+.usp-panel.dark {
+    --usp-bg: #1f2937;         /* slate-800 */
+    --usp-color: #e5e7eb;      /* soft white */
+    --usp-arrow-bg: #374151;   /* subtle contrast */
+    --usp-arrow-color: #f9fafb;
+}
+
+/*
+ * Promo palette: accessible orange gradient.
+ *
+ * Why these colours: the original promo gradient (#f97316 -> #f5a623)
+ * gave white text only 2.80:1 -> 2.03:1 contrast, below the WCAG 2.x AA
+ * minimum of 4.5:1 for normal text (1.4.3) and even below the 3:1 allowed
+ * for large bold headings. Automated checkers such as axe do not report
+ * this because they cannot measure text on gradient backgrounds.
+ *
+ * - Background: #c2410c (orange-700) -> #b45309 (amber-700) keeps the
+ *   promo's orange-to-amber shift, one shade deeper. White text measures
+ *   5.02:1 to 5.18:1 at every point of the gradient (AA for all text).
+ * - Arrow surface: 20% black instead of 20% white. A white overlay made
+ *   the button lighter and the white glyph fainter (about 3.6:1); a
+ *   black overlay darkens it, so the glyph reaches at least 7.05:1,
+ *   well above the 3:1 needed for UI components (1.4.11).
+ *
+ * Ratios were computed with the WCAG relative-luminance formula across
+ * the whole gradient, not only at its end points.
+ */
+.usp-panel.promo {
+    --usp-bg: linear-gradient(60deg, #c2410c, #b45309);
     --usp-color: #ffffff;
-
-    --arrow-bg: rgba(255,255,255,0.2);
-    --arrow-color: #ffffff;
-}
-
-.usp-slider-bar, .usp-static-bar {
-    background: var(--usp-bg);
-    color: var(--usp-color);
-}
-
-.arrow-btn {
-    background: var(--arrow-bg);
-    color: var(--arrow-color);
-
-    border-radius: 9999px;
-    width: 28px;
-    height: 28px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    transition: all 0.2s ease;
-}
-
-.usp-static-bar {
-    display: flex;
-    width: 100%;
-
-    background: #fff;
-    border: 1px solid #e5e7eb;
-    border-radius: 0.5rem;
-    box-shadow:
-            0 1px 2px 0 rgb(0 0 0 / 0.05);
-
-    text-align: center;
-
-    .usp-slide {
-        flex: 1;
-    }
-
-    .usp-slide__heading {
-        margin: 0;
-        font-weight: 600;
-    }
-
-    .usp-slide__text {
-        margin: 0.5rem 0 0;
-        font-size: 1rem;
-        line-height: 1.25rem;
-        color: #4b5563;
-    }
+    --usp-arrow-bg: rgba(0, 0, 0, 0.2);
+    --usp-arrow-color: #ffffff;
 }

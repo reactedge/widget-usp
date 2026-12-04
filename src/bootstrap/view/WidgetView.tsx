@@ -1,9 +1,9 @@
 import {readWidgetConfig} from "../config/Config.ts";
 import {UspWidget} from "../../components/UspWidget.tsx";
+import {TranslationStateProvider} from "../../state/Translation/TranslationStateProvider.tsx";
 
 type Props = {
     contract?: unknown;
-    bootstrap?: unknown
 };
 
 export const WidgetView = ({ contract }: Props) => {
@@ -11,6 +11,7 @@ export const WidgetView = ({ contract }: Props) => {
 
     if (!config) return null;
 
-    return <UspWidget config={config} />
+    return <TranslationStateProvider translations={config.translations}>
+        <UspWidget config={config} />
+    </TranslationStateProvider>
 };
-

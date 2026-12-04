@@ -1,4 +1,4 @@
-import {type UspSettings, type UspSlideData} from "../../components/Types.ts";
+import {type TranslationsConfig, type UspSettings, type UspSlideData} from "../../components/Types.ts";
 import {parseConfig} from "./ConfigSchema.ts";
 import type {WidgetActivity} from "@reactedge/framework/activity";
 
@@ -8,6 +8,8 @@ export interface WidgetConfig {
     }
 
     readonly settings: UspSettings;
+
+    readonly translations?: TranslationsConfig;
 }
 
 export const WIDGET_ID = 'usp';

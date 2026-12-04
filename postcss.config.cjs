@@ -5,8 +5,8 @@ module.exports = {
         prefixSelector({
             prefix: '.reactedge-usp',
             transform(prefix, selector, prefixedSelector) {
-                if (selector.startsWith('html') || selector.startsWith('body')) {
-                    return selector;
+                if (selector.startsWith('.usp-panel')) {
+                    return `${prefix}${selector}`;
                 }
                 return prefixedSelector;
             },

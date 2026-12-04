@@ -1,5 +1,5 @@
-@import "usp.slider.css";
-@import "usp.static.css";
-@import "usp.slide.css";
+@import "usp.panel.css";
+@import "usp.list.css";
+@import "usp.item.css";
 @import "usp.arrows.css";
 @import "usp.theme.css";

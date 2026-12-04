@@ -1,7 +1,7 @@
 import {UspWidget} from "../components/UspWidget.tsx";
-import {Spinner} from "../components/Spinner.tsx";
 import {readWidgetConfig} from "./config/Config.ts";
 import {useActivityContext} from "../activity/Context/useActivityContext.ts";
+import {TranslationStateProvider} from "../state/Translation/TranslationStateProvider.tsx";
 
 type Props = {
     contract?: unknown
@@ -14,8 +14,7 @@ export const WidgetWrapper = ({ contract }: Props) => {
 
     if (!config) return null;
 
-    if (config.data.slides.length === 0) return <Spinner />;
-
-    return <UspWidget config={config} />
+    return <TranslationStateProvider translations={config.translations}>
+        <UspWidget config={config} />
+    </TranslationStateProvider>
 };
-

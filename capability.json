@@ -1,7 +1,7 @@
 {
   "id": "usp",
   "widget": "usp",
-  "description": "Displays a collection of unique selling propositions as a static layout or slider.",
+  "description": "Displays unique selling propositions in a carousel at every viewport width. The timer in settings.timer (milliseconds) advances the slides automatically. Using an arrow switches to manual navigation. Optional top-level translations map English UI labels to translated strings. See public/fr.json.",
   "exampleContract": {
     "data": {
       "slides": [
@@ -19,11 +19,7 @@
       ]
     },
     "settings": {
-      "mode": {
-        "desktop": "static",
-        "tablet": "static",
-        "mobile": "slider"
-      },
+      "timer": 5000,
       "theme": "light"
     }
   },

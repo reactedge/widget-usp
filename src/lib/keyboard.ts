@@ -1,10 +1,24 @@
-export function handleArrowButtonKeyDown(
-    event: React.KeyboardEvent<HTMLButtonElement>,
-    action: () => void,
-    allowedKeys: string[] = ['Enter', ' ']
-) {
-    if (allowedKeys.includes(event.key)) {
-        event.preventDefault();
-        action();
+import type { KeyboardEvent } from "react";
+import type { UspNavigationActions } from "../components/Types.ts";
+
+/**
+ * Lets a focused arrow button also respond to the horizontal arrow
+ * keys, as the USP mobile arrows do. Enter and Space are already
+ * handled natively by `button` as clicks.
+ */
+export function handleArrowKeyDown(
+    event: KeyboardEvent<HTMLButtonElement>,
+    navigation: UspNavigationActions
+): void {
+    const action = {
+        ArrowLeft: navigation.previous,
+        ArrowRight: navigation.next,
+    }[event.key];
+
+    if (!action) {
+        return;
     }
+
+    event.preventDefault();
+    action();
 }
