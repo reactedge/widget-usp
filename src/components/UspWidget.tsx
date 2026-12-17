@@ -1,4 +1,4 @@
-import type { WidgetConfig } from "../bootstrap/config/Config.ts";
+import { WIDGET_ID, type WidgetConfig } from "../bootstrap/config/Config.ts";
 import { UspList } from "./UspList.tsx";
 import { UspNavigation } from "./UspNavigation.tsx";
 import { useUspSlider } from "./useUspSlider.ts";
@@ -27,7 +27,7 @@ export const UspWidget = ({ config }: Props) => {
 
     return (
         <section
-            className={`reactedge-usp usp-panel ${theme}`}
+            className={`reactedge-${WIDGET_ID} usp-panel ${theme}`}
             aria-label={t("Unique selling points")}
             aria-roledescription="carousel"
             data-usp-widget
