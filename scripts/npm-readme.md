@@ -1,5 +1,17 @@
 # @reactedge/usp
 
+Install with `npm install @reactedge/usp`. The host supplies React and React DOM.
+
+```tsx
+import { WidgetComponent } from "@reactedge/usp/ssr";
+```
+
+Pass the store contract. Keep the existing interactive root component where the host relies on its behaviour. See the exported declarations for the exact props.
+Use the package component for initial HTML and retain the existing client handoff.
+Load `@reactedge/usp/styles.css` through the host stylesheet pipeline.
+
+## Existing adapter installations
+
 Use with an existing ReactEdge Next.js adapter installation. Next.js supplies
 React and React DOM. The adapter loads the named Widget export. WidgetComponent
 remains available for server rendering.
