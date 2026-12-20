@@ -90,6 +90,12 @@ test.describe("USP carousel", () => {
                 await expectSellingPoint(usp, step % slides.length);
             }
         });
+        const legacy = await mountContract(page, "usp-legacy", {
+            data: contract.data,
+            settings: { mode: { desktop: "static", tablet: "slider", mobile: "slider" } },
+        });
+        await legacy.getByRole("button", { name: "Next selling point" }).click();
+        await expectSellingPoint(legacy, 1);
     });
 
     test("Allow visitors to navigate to the previous selling point.", async ({ page }) => {
