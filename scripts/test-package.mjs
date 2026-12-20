@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { checkNpmPackage } from "../../../packages/widget-build/shared-resources/widget-preset/testNpmPackage.mjs";
@@ -13,3 +14,10 @@ const props = { contract: { data: { slides: [{ text: "Delivery" }] }, settings: 
 const html = renderToStaticMarkup(createElement(Preview, props));
 assert.match(html, /Delivery/);
 assert.ok(html.includes(`reactedge-${id}`));
+
+const { exampleContract } = JSON.parse(readFileSync(new URL("../capability.json", import.meta.url), "utf8"));
+const example = { contract: exampleContract };
+const markup = renderToStaticMarkup(createElement(Preview, example));
+assert.equal(renderToStaticMarkup(createElement(WidgetComponent, example)), markup);
+assert.ok(markup.includes(exampleContract.data.slides[0].heading));
+assert.ok(markup.includes(exampleContract.data.slides[0].text));
