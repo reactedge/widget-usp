@@ -1,40 +1,19 @@
-import {type TranslationsConfig, type UspSettings, type UspSlideData} from "../../components/Types.ts";
-import {parseConfig} from "./ConfigSchema.ts";
+import {parseConfig, type WidgetConfig as SchemaWidgetConfig} from "./ConfigSchema.ts";
 import type {WidgetActivity} from "@reactedge/framework/activity";
 
-export interface WidgetConfig {
-    readonly data: {
-        slides: UspSlideData[]
-    }
-
-    readonly settings: UspSettings;
-
-    readonly translations?: TranslationsConfig;
-}
-
+export type WidgetConfig = Readonly<SchemaWidgetConfig>;
 export const WIDGET_ID = 'usp';
 
-/**
- * Validates the widget contract and returns an immutable configuration.
- *
- * The contract is treated as untrusted input and is validated before
- * being exposed to the React application.
- *
- * This function represents the trust boundary between the ReactEdge
- * runtime and the widget implementation for widgets that do not require
- * runtime integrations.
- *
- * @param rawContract - Widget contract supplied by the host platform.
- * @param activity - Optional activity logger used during bootstrap.
- * @returns An immutable widget configuration.
- * @throws When the widget contract is invalid.
- */
+export function readPreviewConfig(rawContract: unknown): WidgetConfig {
+    return Object.freeze(parseConfig(rawContract));
+}
+
 export function readWidgetConfig(
     rawContract: unknown,
     activity?: WidgetActivity
 ): WidgetConfig {
     try {
-        const contract = parseConfig(rawContract);
+        const contract = readPreviewConfig(rawContract);
 
         activity?.log(
             'bootstrap',
@@ -42,7 +21,7 @@ export function readWidgetConfig(
             contract
         );
 
-        return Object.freeze(contract);
+        return contract;
 
     } catch (e) {
         activity?.log(
